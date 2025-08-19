@@ -2,7 +2,6 @@
 
 import DashboardHome from "@/components/admin/DashboardHome";
 import Enquiry from "@/components/admin/Enquiry";
-import OrdersPage from "@/components/admin/OrdersPage";
 import Page from "@/components/admin/Page";
 import Product from "@/components/admin/Product";
 import SettingsPage from "@/components/admin/SettingsPage";
@@ -19,8 +18,6 @@ const AdminDashboard = () => {
     switch (activePage) {
       case "dashboard":
         return <DashboardHome />;
-      case "orders":
-        return <OrdersPage />;
       case "users":
         return <UsersPage />;
       case "settings":
@@ -30,41 +27,36 @@ const AdminDashboard = () => {
       case "product":
         return <Product />;
       case "pages":
-        return <Page/>;
+        return <Page />;
       default:
         return <DashboardHome />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-100">
-      {/* Fixed Navbar */}
-      <Navbar className="fixed top-0 left-0 w-full z-50" />
+    <div className="bg-light" style={{ minHeight: "100vh" }}>
+      {/* Fixed Navbar (Bootstrap) */}
+      <Navbar />
 
-      {/* Main Container with Sidebar and Content */}
-      <div className="flex pt-16">
-        {" "}
-        {/* Add top padding for fixed navbar */}
+      {/* Main Container */}
+      <div className="d-flex" style={{ paddingTop: "64px" }}>
         {/* Sidebar */}
         <Sidebar
           collapsed={collapsed}
           setActivePage={setActivePage}
           onToggleCollapse={setCollapsed}
         />
+
         {/* Main Content Area */}
         <div
-          className="flex-1 transition-all duration-300"
+          className="flex-grow-1 bg-white transition-all"
           style={{
             marginLeft: collapsed ? "70px" : "280px",
-            width: collapsed ? "calc(100vw - 70px)" : "calc(100vw - 280px)",
+            width: collapsed ? "calc(100% - 70px)" : "calc(100% - 280px)",
             maxWidth: "100%",
           }}
         >
-          <div className="p-6">
-            {/* Dynamic Content */}
-            {/* {renderPage()} */}
-            <DashboardHome />
-          </div>
+          <div className="p-4">{renderPage()}</div>
         </div>
       </div>
     </div>

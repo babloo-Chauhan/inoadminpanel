@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
+import Loading from "@/app/loading";
 
 const Enquiry = () => {
   
@@ -82,10 +83,10 @@ const Enquiry = () => {
   const totalPages = Math.ceil(filteredEnquiries.length / enquiriesPerPage);
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
-  if (loading) return <p className="text-center mt-5">Loading enquiries...</p>;
+  if (loading) return <Loading/>;
 
   return (
-    <div className="container mt-2 bg-white rounded-2xl">
+    <div className="container mt-2 bg-white rounded-2xl ">
       {/* Header & Stats */}
       <div className="row py-4 ">
         <div className="col-md-6">

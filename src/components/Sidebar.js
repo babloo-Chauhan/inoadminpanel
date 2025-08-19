@@ -14,15 +14,12 @@ import {
   ChevronRight,
   Home,
   MessageSquare,
-  Package,
   Users,
   Settings,
   FileText,
 } from "lucide-react";
 
 const Sidebar = ({ collapsed, onToggleCollapse }) => {
-  const [themeColor, setThemeColor] = useState("theme-cyan");
-  const [isDarkMode, setIsDarkMode] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
     collapsed || false
   );
@@ -34,26 +31,6 @@ const Sidebar = ({ collapsed, onToggleCollapse }) => {
   useEffect(() => {
     setIsSidebarCollapsed(collapsed);
   }, [collapsed]);
-
-  // theme handling
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.body.classList.add(themeColor);
-      return () => {
-        document.body.classList.remove(themeColor);
-      };
-    }
-  }, [themeColor]);
-
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      if (isDarkMode) {
-        document.body.classList.add("dark-mode");
-      } else {
-        document.body.classList.remove("dark-mode");
-      }
-    }
-  }, [isDarkMode]);
 
   const toggleSidebar = () => {
     setIsSidebarCollapsed(!isSidebarCollapsed);
@@ -70,7 +47,6 @@ const Sidebar = ({ collapsed, onToggleCollapse }) => {
       icon: MessageSquare,
       pageName: "enquiry",
     },
-    // { key: "product", label: "Product", icon: Package, pageName: "product" },
     { key: "users", label: "User", icon: Users, pageName: "users" },
     { key: "settings", label: "Setting", icon: Settings, pageName: "settings" },
     { key: "pages", label: "Pages", icon: FileText, pageName: "pages" },
@@ -80,204 +56,100 @@ const Sidebar = ({ collapsed, onToggleCollapse }) => {
     <>
       {/* Sidebar */}
       <div
-        id="left-sidebar"
-        className={`sidebar ${isSidebarCollapsed ? "collapsed" : ""}`}
+        className={`d-flex flex-column bg-white border-end position-fixed top-0 h-100 ${
+          isSidebarCollapsed ? "sidebar-collapsed" : "sidebar-expanded"
+        }`}
         style={{
-          width: isSidebarCollapsed ? "70px" : "280px",
-          transition: "width 0.3s ease",
-          position: "fixed",
-          left: 0,
-          top: "64px",
-          height: "calc(100vh - 64px)",
-          backgroundColor: "#fff",
-          borderRight: "1px solid #e5e7eb",
-          overflow: "hidden",
-          zIndex: 1000,
+          width: isSidebarCollapsed ? "70px" : "250px",
+          marginTop: "64px",
+          transition: "0.3s",
         }}
       >
-        <div
-          className="sidebar-scroll"
-          style={{
-            height: "100%",
-            overflowY: "auto",
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
-        >
-          {/* Header with Logo and Toggle */}
-          <div
-            className="sidebar-header"
-            style={{
-              padding: "1rem",
-              borderBottom: "1px solid #e5e7eb",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: isSidebarCollapsed ? "center" : "space-between",
-            }}
+        {/* Header with Logo and Toggle */}
+        <div className="d-flex align-items-center justify-content-between p-3 border-bottom">
+          <Link href="/" className="d-flex align-items-center">
+            <Image
+              src={Logo}
+              alt="Lucid Logo"
+              width={isSidebarCollapsed ? 40 : 120}
+              height={40}
+              priority
+            />
+          </Link>
+
+          <button
+            className="btn btn-sm btn-outline-secondary ms-2"
+            onClick={toggleSidebar}
           >
-            {!isSidebarCollapsed && (
-              <Link href="/" style={{ display: "flex", alignItems: "center" }}>
-                <Image
-                  src={isDarkMode ? LogoWhite : Logo}
-                  alt="Lucid Logo"
-                  width={120}
-                  height={40}
-                  priority
-                />
-              </Link>
+            {isSidebarCollapsed ? (
+              <ChevronRight size={18} />
+            ) : (
+              <ChevronLeft size={18} />
             )}
+          </button>
+        </div>
 
-            {isSidebarCollapsed && (
-              <Link
-                href="/"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <Image
-                  src={isDarkMode ? LogoWhite : Logo}
-                  alt="Lucid Logo"
-                  width={40}
-                  height={40}
-                  priority
-                />
-              </Link>
-            )}
-
-            <button
-              onClick={toggleSidebar}
-              style={{
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-                padding: "0.5rem",
-                borderRadius: "0.375rem",
-                color: "#6b7280",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {isSidebarCollapsed ? (
-                <ChevronRight size={20} />
-              ) : (
-                <ChevronLeft size={20} />
-              )}
-            </button>
-          </div>
-
-          {/* User Account Section */}
-          {!isSidebarCollapsed && (
-            <div
-              className="user-account"
-              style={{ padding: "1rem", borderBottom: "1px solid #e5e7eb" }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  marginBottom: "1rem",
-                }}
-              >
-                <Image
-                  src={UserImage}
-                  alt="User"
-                  className="rounded-circle user-photo"
-                  width={48}
-                  height={48}
-                  style={{ borderRadius: "50%", marginRight: "0.75rem" }}
-                />
-                <div>
-                  <div style={{ fontSize: "0.875rem", color: "#6b7280" }}>
-                    Welcome,
-                  </div>
-                  <div style={{ fontWeight: "600", color: "#111827" }}>
-                    Alizee Thomas
-                  </div>
-                </div>
-              </div>
-
-              {/* Stats */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  textAlign: "center",
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: "0.75rem", color: "#6b7280" }}>
-                    Sales
-                  </div>
-                  <div style={{ fontWeight: "600", fontSize: "0.875rem" }}>
-                    456
-                  </div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "0.75rem", color: "#6b7280" }}>
-                    Order
-                  </div>
-                  <div style={{ fontWeight: "600", fontSize: "0.875rem" }}>
-                    1350
-                  </div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "0.75rem", color: "#6b7280" }}>
-                    Revenue
-                  </div>
-                  <div style={{ fontWeight: "600", fontSize: "0.875rem" }}>
-                    $2.13B
-                  </div>
-                </div>
+        {/* User Account */}
+        {!isSidebarCollapsed && (
+          <div className="border-bottom p-3">
+            <div className="d-flex align-items-center mb-3">
+              <Image
+                src={UserImage}
+                alt="User"
+                className="rounded-circle me-2"
+                width={48}
+                height={48}
+              />
+              <div>
+                <small className="text-muted">Welcome,</small>
+                <div className="fw-bold">Alizee Thomas</div>
               </div>
             </div>
-          )}
 
-          {/* Menu Items */}
-          <div style={{ padding: "1rem 0" }}>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {menuItems.map((item) => {
-                const IconComponent = item.icon;
-                const href = `/admin/${item.pageName}`;
-                const isActive = pathname === href;
-
-                return (
-                  <li key={item.key} style={{ marginBottom: "0.25rem" }}>
-                    <Link
-                      href={href}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        padding: "0.75rem 1rem",
-                        textDecoration: "none",
-                        color: isActive ? "#000" : "#374151",
-                        backgroundColor: isActive ? "#06b6d4" : "transparent",
-                        borderRadius: "0.375rem",
-                        margin: "0 0.5rem",
-                        transition: "all 0.2s ease",
-                        fontSize: isSidebarCollapsed ? "0.875rem" : "0.875rem",
-                      }}
-                    >
-                      <IconComponent
-                        size={20}
-                        style={{
-                          marginRight: isSidebarCollapsed ? "0" : "0.75rem",
-                          minWidth: "20px",
-                        }}
-                      />
-                      {!isSidebarCollapsed && <span>{item.label}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="d-flex justify-content-between text-center">
+              <div>
+                <small className="text-muted d-block">Sales</small>
+                <span className="fw-semibold">456</span>
+              </div>
+              <div>
+                <small className="text-muted d-block">Order</small>
+                <span className="fw-semibold">1350</span>
+              </div>
+              <div>
+                <small className="text-muted d-block">Revenue</small>
+                <span className="fw-semibold">$2.13B</span>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Menu Items */}
+        <ul className="nav flex-column py-2">
+          {menuItems.map((item) => {
+            const IconComponent = item.icon;
+            const href = `/admin/${item.pageName}`;
+            const isActive = pathname === href;
+
+            return (
+              <li key={item.key} className="nav-item">
+                <Link
+                  href={href}
+                  className={`nav-link d-flex align-items-center px-3 py-2 ${
+                    isActive
+                      ? "active bg-info text-white fw-semibold rounded"
+                      : "text-dark"
+                  }`}
+                >
+                  <IconComponent size={18} className="me-2" />
+                  {!isSidebarCollapsed && <span>{item.label}</span>}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      {/* Welcome Toast */}
+      {/* Toast */}
       <ToastContainer position="top-end" className="p-3">
         <Toast
           show={showToast}
@@ -285,13 +157,25 @@ const Sidebar = ({ collapsed, onToggleCollapse }) => {
           delay={3000}
           autohide
         >
-          <Toast.Header closeButton={true}>
-            <strong className="me-auto">Lucid</strong>
+          <Toast.Header>
+            <strong className="me-auto">INVOIDEA</strong>
             <small>Just now</small>
           </Toast.Header>
-          <Toast.Body>Hello, welcome to Lucid Admin Panel!</Toast.Body>
+          <Toast.Body>Hello, welcome to INVOIDEA Admin Panel!</Toast.Body>
         </Toast>
       </ToastContainer>
+
+      <style jsx>{`
+        .sidebar-collapsed {
+          width: 70px !important;
+        }
+        .sidebar-expanded {
+          width: 250px !important;
+        }
+        .nav-link.active {
+          font-weight: 600;
+        }
+      `}</style>
     </>
   );
 };

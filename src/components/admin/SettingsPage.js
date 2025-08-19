@@ -1,4 +1,5 @@
 "use client";
+import Loading from "@/app/loading";
 import React, { useEffect, useState } from "react";
 
 const SettingsPage = () => {
@@ -59,10 +60,10 @@ const SettingsPage = () => {
     }
   };
 
-  if (!formData) return <p className="text-center mt-5">Loading...</p>;
+  if (!formData) return <Loading/>;
 
   return (
-    <div className="container my-5">
+    <div className="container my-0">
       <div className="card shadow">
         <div className="card-header bg-primary text-white">
           <h2 className="mb-0">⚙️ Edit Settings</h2>

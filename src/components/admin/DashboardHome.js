@@ -1,4 +1,5 @@
 "use client";
+import Loading from "@/app/loading";
 import React, { useState, useEffect } from "react";
 import {
   LineChart,
@@ -51,9 +52,9 @@ const DashboardHome = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="bg-white p-6 rounded-2xl shadow-md">
             <h3 className="text-gray-500">Total Enquiry</h3>
-            <p className="text-2xl font-bold">
-              {loading ? "Loading..." : enquiries.length}
-            </p>
+            <div className="text-2xl font-bold">
+              {loading ? <Loading /> : enquiries.length}
+            </div>
           </div>
           <div className="bg-white p-6 rounded-2xl shadow-md">
             <h3 className="text-gray-500">Sales</h3>
