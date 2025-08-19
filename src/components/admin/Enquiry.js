@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 const Enquiry = () => {
+  
   const [enquiries, setEnquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -12,7 +13,7 @@ const Enquiry = () => {
   // Fetch enquiries
   const fetchEnquiries = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/enquiry");
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/enquiry`);
       const data = await res.json();
       setEnquiries(data);
       setLoading(false);
@@ -32,9 +33,12 @@ const Enquiry = () => {
       return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/enquiry/${id}`, {
-        method: "DELETE",
-      });
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/enquiry/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
       if (res.ok) setEnquiries(enquiries.filter((enq) => enq._id !== id));
       else console.error("Failed to delete enquiry");
     } catch (error) {
@@ -45,13 +49,16 @@ const Enquiry = () => {
   // Update enquiry status
   const handleUpdate = async (id, currentStatus) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/enquiry/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          status: currentStatus === "Pending" ? "Resolved" : "Pending",
-        }),
-      });
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/enquiry/${id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: currentStatus === "Pending" ? "Resolved" : "Pending",
+          }),
+        }
+      );
       if (res.ok) fetchEnquiries();
       else console.error("Failed to update enquiry");
     } catch (error) {

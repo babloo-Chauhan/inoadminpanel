@@ -16,7 +16,9 @@ export default function UserTable() {
   // Fetch users
   const fetchUsers = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/users/get-users");
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/users/get-users`
+      );
       const data = await res.json();
       setUsers(data.data || []);
     } catch (error) {
@@ -66,7 +68,7 @@ export default function UserTable() {
       if (editingUser) {
         // Update user
         await fetch(
-          `http://localhost:5000/api/users/update-user/${editingUser}`,
+          `${process.env.NEXT_PUBLIC_BASE_URL}/users/update-user/${editingUser}`,
           {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -75,7 +77,7 @@ export default function UserTable() {
         );
       } else {
         // Add new user
-        await fetch("http://localhost:5000/api/users/register", {
+        await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/users/register`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(formData),
@@ -93,9 +95,12 @@ export default function UserTable() {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this user?")) return;
     try {
-      await fetch(`http://localhost:5000/api/users/delete-user/${id}`, {
-        method: "DELETE",
-      });
+      await fetch(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/users/delete-user/${id}`,
+        {
+          method: "DELETE",
+        }
+      );
       fetchUsers();
     } catch (error) {
       console.error("Error deleting user:", error);

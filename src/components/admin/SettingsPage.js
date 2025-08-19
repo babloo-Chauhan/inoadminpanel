@@ -8,7 +8,7 @@ const SettingsPage = () => {
   useEffect(() => {
     const fetchSetting = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/setting");
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/setting`);
         const data = await res.json();
         setFormData(Array.isArray(data) ? data[0] : data);
       } catch (error) {
@@ -46,7 +46,7 @@ const SettingsPage = () => {
     e.preventDefault();
     try {
       const { _id, ...updateData } = formData;
-      const res = await fetch(`http://localhost:5000/api/setting`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/setting`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updateData),

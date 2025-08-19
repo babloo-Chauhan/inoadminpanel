@@ -21,7 +21,7 @@ const Page = () => {
   useEffect(() => {
     const fetchPages = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/pages");
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/pages`);
         const data = await res.json();
         setPages(data);
       } catch (error) {
@@ -103,8 +103,8 @@ const Page = () => {
     try {
       const method = editingPage ? "PUT" : "POST";
       const url = editingPage
-        ? `http://localhost:5000/api/pages/${editingPage}`
-        : "http://localhost:5000/api/pages";
+        ? `${process.env.NEXT_PUBLIC_BASE_URL}/pages/${editingPage}`
+        : `${process.env.NEXT_PUBLIC_BASE_URL}/pages`;
 
       const res = await fetch(url, {
         method,
