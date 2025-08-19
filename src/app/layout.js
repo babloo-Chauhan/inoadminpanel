@@ -1,6 +1,14 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+// import "../../node_modules/bootstrap/scss/bootstrap.scss";
 
+// import "../assets/assets/scss/main.scss";
+// import "../assets/assets/scss/color_skins.scss";
+
+
+
+import "@/assets/assets/scss/main.scss";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -21,6 +29,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        cz-shortcut-listen="true"
       >
         {children}
       </body>
