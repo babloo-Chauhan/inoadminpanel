@@ -17,7 +17,7 @@ const Login = () => {
     setError("");
 
     // TODO: replace with API call
-    if (email === "user@thememakker.com" && password === "password") {
+    if (email === "admin@invoidea.com" && password === "password") {
       router.push("/admin/dashboard");
     } else {
       setError("Invalid credentials");
